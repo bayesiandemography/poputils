@@ -3,6 +3,16 @@
 
 ## New features
 
+- New generic functions `refine_fit()` and `is_refined()`, for
+  refining the approximation to the posterior of a fitted model, and
+  testing whether a model has been refined. poputils supplies no
+  methods; they come from modelling packages, such as popcounts.
+- New functions for developers to integrate numerically over one
+  outer parameter of a model fitted with TMB: `.tmb_grid()` profiles
+  the Laplace-approximated marginal on an adaptive grid and stores
+  the Gaussian of the other parameters at each grid point,
+  `.draws_tmb_grid()` makes draws, and `.tmb_grid_check()` checks
+  the linear approximation used for the inner parameters.
 - New generic function `sim_study()`, for simulation studies of a
   model: generating data sets from one model, fitting another (by
   default the same one), and comparing estimates with the values
