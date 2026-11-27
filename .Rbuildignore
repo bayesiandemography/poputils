@@ -14,3 +14,4 @@ literature
 ^doc$
 ^Meta$
 ^Dockerfile$
+^spec$
