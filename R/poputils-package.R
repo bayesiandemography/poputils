@@ -57,15 +57,8 @@
 #'
 #' @section For developers:
 #'
-#' **Checking arguments**
-#'
-#' - [check_n()] Check an integer scalar
-#' 
 #' **Data manipulation**
 #' 
-#' - [check_no_overlap_colnums()] Checking for argument clash
-#' - [groups_colnums()] Get column numbers for grouping variables
-#' - [matrix_to_list_of_cols()], [matrix_to_list_of_rows()] Split matrix
 #' - [to_matrix()] Convert data frame to matrix
 #'
 #' **Labels**
@@ -83,31 +76,11 @@
 #'   calculations are available to other packages' C++ code, including
 #'   TMB templates, in the header `poputils/lifetab_const.hpp`
 #'
-#' **Fitting models and drawing from posteriors**
-#'
-#' - [is_fitted()], [unfit()], [replicate_data()] Generics shared by
-#'   modelling packages
-#' - [.make_seeds()], [.with_seed()] Seeds for reproducible draws
-#' - [.optimize()] Minimise a function, with a fallback optimizer
-#' - [.chol_prec()], [.rmvnorm_prec_chol()], [.draws_free_fixed()]
-#'   Draws from a multivariate normal specified by its precision
-#' - [.fit_tmb()], [.tmb_est_prec()], [.tmb_is_free()] Fit a TMB model
-#'   and prepare to draw from the posterior
-#' - [.tmb_outer_is()], [.draws_outer_is()] Importance resampling of
-#'   a TMB model's outer parameters
-#' - [.psis()], [.resample_systematic()], [.rmvt()], [.dmvt()]
-#'   Importance sampling building blocks
-#'
 #' **Stable populations**
 #'
 #' - [.intrinsic_growth_rate()] Growth rate implied by mortality, fertility schedules
 #' - [.stable_composition_one_sex()], [.stable_composition_two_sex()]
 #'   Age or age-sex composition of a stable population
-#'
-#' **Distributions**
-#'
-#' - [.logit_normal_mean()], [.logit_normal_solve_mu()] Mean of a
-#'   logit-normal distribution, and the location giving a required mean
 #'
 #' 
 #' @docType package

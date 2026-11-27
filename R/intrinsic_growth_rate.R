@@ -36,11 +36,11 @@
 #' .intrinsic_growth_rate(mx = mx, Lx = Lx, age_mid = age_mid)
 #' @export
 .intrinsic_growth_rate <- function(mx, Lx, age_mid) {
-  check_equal_length(x = mx,
+  check_equal_length_impl(x = mx,
                      y = Lx,
                      nm_x = "mx",
                      nm_y = "Lx")
-  check_equal_length(x = mx,
+  check_equal_length_impl(x = mx,
                      y = age_mid,
                      nm_x = "mx",
                      nm_y = "age_mid")

@@ -1,71 +1,28 @@
 
 # poputils (development version)
 
+## Deprecations
+
+- Six programming helpers are deprecated, and will be removed in the
+  release after this one: `check_n()`, `check_equal_length()`,
+  `check_no_overlap_colnums()`, `groups_colnums()`,
+  `matrix_to_list_of_cols()` and `matrix_to_list_of_rows()`. They
+  give a warning. poputils now exports only demographic tools, and
+  small maths and data tools such as `logit()` and `to_matrix()`.
+  Packages that need the helpers can keep their own copies.
+
 ## New features
 
-- New generic functions `refine_fit()` and `is_refined()`, for
-  refining the approximation to the posterior of a fitted model, and
-  testing whether a model has been refined. poputils supplies no
-  methods; they come from modelling packages, such as popcounts.
-- New functions for developers to integrate numerically over one
-  outer parameter of a model fitted with TMB: `.tmb_grid()` profiles
-  the Laplace-approximated marginal on an adaptive grid and stores
-  the Gaussian of the other parameters at each grid point,
-  `.draws_tmb_grid()` makes draws, and `.tmb_grid_check()` checks
-  the linear approximation used for the inner parameters.
-- New generic function `sim_study()`, for simulation studies of a
-  model: generating data sets from one model, fitting another (by
-  default the same one), and comparing estimates with the values
-  used to generate the data. poputils supplies no methods. As with
-  `replicate_data()`, the generic is shared by modelling packages,
-  such as bage and popcounts.
-- New functions for developers to correct a Gaussian approximation to
-  a posterior by importance sampling: `.psis()` (Pareto-smoothed
-  importance weights, with the diagnostic k-hat, following
-  `loo::psis()`), `.resample_systematic()`, `.rmvt()` and `.dmvt()`
-  (multivariate t), and, for models fitted with TMB,
-  `.tmb_outer_is()` and `.draws_outer_is()`, which resample the outer
-  parameters using the Laplace-approximated marginal and draw the
-  inner parameters from their conditional distribution. `.fit_tmb()`
-  now also returns the precision matrix.
-- New functions for developers `.logit_normal_mean()` and
-  `.logit_normal_solve_mu()`, which calculate the mean of a
-  logit-normal distribution, and the location parameter that gives
-  a required mean. The calculations are done in a C++ header,
-  `poputils/logit_normal.hpp`, which packages with compiled code,
-  including TMB templates, can use via `LinkingTo: poputils`.
-- New generic functions `is_fitted()` and `unfit()`, for testing
-  whether a model has been fitted and resetting it to its unfitted
-  state. poputils supplies no methods. As with `replicate_data()`,
-  the generics are shared by modelling packages, such as bage and
-  popcounts, so that they can be loaded together without one
-  masking the other's functions.
-- New functions for developers, for fitting models with TMB and
-  drawing from a multivariate normal approximation to the
-  posterior. They are designed to be used together, but each can
-  be used on its own.
-  - `.make_seeds()` and `.with_seed()` create seeds and evaluate
-    code with a seed, restoring R's random number state exactly
-    afterwards.
-  - `.optimize()` minimises a function with `nlminb()`, `optim()`
-    with method `"BFGS"` or `"CG"`, or `nlminb()` followed, if it
-    does not converge, by `"BFGS"`.
-  - `.chol_prec()` calculates a sparse Cholesky factorisation of a
-    precision matrix, adding a small quantity to the diagonal if
-    needed; `.rmvnorm_prec_chol()` draws from a multivariate normal
-    given the factorisation; and `.draws_free_fixed()` draws values
-    for all parameters of a model, some of which are held fixed.
-  - `.fit_tmb()` fits a model created by `TMB::MakeADFun()`, and
-    returns point estimates and a factorised precision matrix, from
-    which draws can be made at any time. `.tmb_est_prec()` and
-    `.tmb_is_free()` do parts of the job. TMB is suggested, not
-    imported.
-  poputils now imports the Matrix package.
-- New generic function `replicate_data()`, for creating replicate
-  datasets from a model, typically as a way of checking the model.
-  poputils supplies no methods. The generic is shared by modelling
-  packages, such as bage and popcounts, so that they can be loaded
-  together without one masking the other's `replicate_data()`.
+- Machinery for fitting Bayesian models with TMB and drawing from
+  them, and generic functions for fitted models, added in earlier
+  development versions, have moved to a new package, dmodel
+  (0.7.0.9010). They include `.fit_tmb()`, `.optimize()`,
+  `.chol_prec()`, `.tmb_grid()`, `.tmb_outer_is()`, `.psis()`,
+  `.make_seeds()`, `.with_seed()`, `.logit_normal_mean()` (with the
+  header `poputils/logit_normal.hpp`, now `dmodel/logit_normal.hpp`),
+  `is_fitted()`, `unfit()`, `refine_fit()`, `is_refined()`,
+  `replicate_data()` and `sim_study()`. None had reached CRAN.
+  poputils no longer imports Matrix or methods.
 - New functions for developers, `.stable_composition_one_sex()` and
   `.stable_composition_two_sex()`, calculate the age composition, or
   age-sex composition, of a stable population, from `Lx`, the

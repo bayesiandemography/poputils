@@ -90,7 +90,7 @@ check_ax <- function(ax, age) {
     cli::cli_abort(c("{.arg ax} has negative value.",
                      i = "Value of {.arg ax} for age group {.val {age_neg}} is {.val {ax_neg}}."))
   }
-  check_equal_length(x = ax,
+  check_equal_length_impl(x = ax,
                      y = age,
                      nm_x = "ax",
                      nm_y = "age")
@@ -175,24 +175,8 @@ check_duplicated_rows <- function(x, nm_x, nms_cols) {
 
 
 ## HAS_TESTS
-#' Check that Arguments have Same Length
-#'
-#' Check that `x` and `y` have the same length.
-#'
-#' @param x,y Arguments to compare
-#' @param nm_x,nm_y Names to use in error message
-#'
-#' @returns 'TRUE', invisibly.
-#'
-#' @examples
-#' x <- 1:3
-#' y <- 3:1
-#' check_equal_length(x = x,
-#'                    y = y,
-#'                    nm_x = "x",
-#'                    nm_y = "y")
-#' @export
-check_equal_length <- function(x, y, nm_x, nm_y) {
+## Implementation of check_equal_length_impl(), whose export is deprecated (R/deprecated.R).
+check_equal_length_impl <- function(x, y, nm_x, nm_y) {
     n_x <- length(x)
     n_y <- length(y)
     if (n_x != n_y)
@@ -275,13 +259,13 @@ check_life_colnums <- function(mx_colnum,
                            ax = ax_colnum,
                            by = by_colnums,
                            groups = groups_colnums)
-  check_no_overlap_colnums(no_overlap_nosex)
+  check_no_overlap_colnums_impl(no_overlap_nosex)
   no_overlap_withsex <- list(mx = mx_colnum,
                              qx = qx_colnum,
                              age = age_colnum,
                              sex = sex_colnum,
                              ax = ax_colnum)
-  check_no_overlap_colnums(no_overlap_withsex)
+  check_no_overlap_colnums_impl(no_overlap_withsex)
   invisible(TRUE)
 }
 
@@ -355,29 +339,8 @@ check_mx <- function(mx) {
 
 
 ## HAS_TESTS
-#' Check Whole Number
-#'
-#' Check that `n` is  finite, non-NA scalar that
-#' is an integer or integerish (ie is equal to `round(n)`),
-#' and optionally within a specified range
-#' and divisible by a specified number.
-#'
-#' @param n A whole number
-#' @param nm_n Name for 'n' to be used in error messages
-#' @param min Minimum value 'n' can take. Can be NULL.
-#' @param max Maximum values 'n' can take. Can be NULL.
-#' @param divisible_by 'n' must be divisible by this. Can be NULL.
-#'
-#' @returns
-#' If all tests pass, `check_n()` returns `TRUE` invisibly.
-#' Otherwise it throws an error.
-#'
-#' @examples
-#' check_n(10, nm_n = "count", min = 0, max = NULL, divisible_by = 1)
-#' check_n(10, nm_n = "count", min = NULL, max = NULL, divisible_by = NULL)
-#' check_n(10, nm_n = "n", min = 5, max = 10, divisible_by = 2)
-#' @export
-check_n <- function(n, nm_n, min, max, divisible_by) {
+## Implementation of check_n_impl(), whose export is deprecated (R/deprecated.R).
+check_n_impl <- function(n, nm_n, min, max, divisible_by) {
   if (rvec::is_rvec(n))
     cli::cli_abort("{.arg {nm_n}} is an rvec.")
   if (!is.numeric(n))
@@ -409,24 +372,8 @@ check_n <- function(n, nm_n, min, max, divisible_by) {
 
 
 ## HAS_TESTS
-#' Check that Colnum Vectors do not Overlap
-#'
-#' Given a named list of colnum vectors, like those
-#' produced by [tidyselect::eval_select()],
-#' throw an error if there is an overlap.
-#'
-#' @param x A named list of integer vectors.
-#'
-#' @return `TRUE`, invisibly
-#'
-#' @seealso [tidyselect::eval_select()]
-#'
-#' @examples
-#' x <- list(arg1 = c(age = 1L),
-#'           arg2 = c(gender = 4L, region = 5L))
-#' check_no_overlap_colnums(x)
-#' @export
-check_no_overlap_colnums <- function(x) {
+## Implementation of check_no_overlap_colnums_impl(), whose export is deprecated (R/deprecated.R).
+check_no_overlap_colnums_impl <- function(x) {
     check_valid_colnum_list(x)
     n <- length(x)
     if (n >= 2L) {
@@ -985,7 +932,7 @@ check_tfr_colnums <- function(asfr_colnum,
                      sex = sex_colnum,
                      by = by_colnums,
                      groups = groups_colnums)
-  check_no_overlap_colnums(no_overlap)
+  check_no_overlap_colnums_impl(no_overlap)
   invisible(TRUE)
 }
 

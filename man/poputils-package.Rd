@@ -70,16 +70,8 @@ and other measures
 \section{For developers}{
 
 
-\strong{Checking arguments}
-\itemize{
-\item \code{\link[=check_n]{check_n()}} Check an integer scalar
-}
-
 \strong{Data manipulation}
 \itemize{
-\item \code{\link[=check_no_overlap_colnums]{check_no_overlap_colnums()}} Checking for argument clash
-\item \code{\link[=groups_colnums]{groups_colnums()}} Get column numbers for grouping variables
-\item \code{\link[=matrix_to_list_of_cols]{matrix_to_list_of_cols()}}, \code{\link[=matrix_to_list_of_rows]{matrix_to_list_of_rows()}} Split matrix
 \item \code{\link[=to_matrix]{to_matrix()}} Convert data frame to matrix
 }
 
@@ -100,33 +92,11 @@ calculations are available to other packages' C++ code, including
 TMB templates, in the header \code{poputils/lifetab_const.hpp}
 }
 
-\strong{Fitting models and drawing from posteriors}
-\itemize{
-\item \code{\link[=is_fitted]{is_fitted()}}, \code{\link[=unfit]{unfit()}}, \code{\link[=replicate_data]{replicate_data()}} Generics shared by
-modelling packages
-\item \code{\link[=.make_seeds]{.make_seeds()}}, \code{\link[=.with_seed]{.with_seed()}} Seeds for reproducible draws
-\item \code{\link[=.optimize]{.optimize()}} Minimise a function, with a fallback optimizer
-\item \code{\link[=.chol_prec]{.chol_prec()}}, \code{\link[=.rmvnorm_prec_chol]{.rmvnorm_prec_chol()}}, \code{\link[=.draws_free_fixed]{.draws_free_fixed()}}
-Draws from a multivariate normal specified by its precision
-\item \code{\link[=.fit_tmb]{.fit_tmb()}}, \code{\link[=.tmb_est_prec]{.tmb_est_prec()}}, \code{\link[=.tmb_is_free]{.tmb_is_free()}} Fit a TMB model
-and prepare to draw from the posterior
-\item \code{\link[=.tmb_outer_is]{.tmb_outer_is()}}, \code{\link[=.draws_outer_is]{.draws_outer_is()}} Importance resampling of
-a TMB model's outer parameters
-\item \code{\link[=.psis]{.psis()}}, \code{\link[=.resample_systematic]{.resample_systematic()}}, \code{\link[=.rmvt]{.rmvt()}}, \code{\link[=.dmvt]{.dmvt()}}
-Importance sampling building blocks
-}
-
 \strong{Stable populations}
 \itemize{
 \item \code{\link[=.intrinsic_growth_rate]{.intrinsic_growth_rate()}} Growth rate implied by mortality, fertility schedules
 \item \code{\link[=.stable_composition_one_sex]{.stable_composition_one_sex()}}, \code{\link[=.stable_composition_two_sex]{.stable_composition_two_sex()}}
 Age or age-sex composition of a stable population
-}
-
-\strong{Distributions}
-\itemize{
-\item \code{\link[=.logit_normal_mean]{.logit_normal_mean()}}, \code{\link[=.logit_normal_solve_mu]{.logit_normal_solve_mu()}} Mean of a
-logit-normal distribution, and the location giving a required mean
 }
 }
 

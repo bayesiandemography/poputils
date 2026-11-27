@@ -131,18 +131,18 @@ test_that("'check_duplicated_rows' throws expected error when duplicate 'by' var
 ## 'check_equal_length' -------------------------------------------------------
 
 test_that("'check_equal_length' returns TRUE with valid inputs", {
-    expect_true(check_equal_length(x = integer(),
+    expect_true(check_equal_length_impl(x = integer(),
                                    y = character(),
                                    nm_x = "x",
                                    nm_y = "y"))
-    expect_true(check_equal_length(x = 1:2,
+    expect_true(check_equal_length_impl(x = 1:2,
                                    y = c("a", "b"),
                                    nm_x = "x",
                                    nm_y = "y"))
 })
 
 test_that("'check_equal_length' returns correct error with invalid inputs", {
-    expect_error(check_equal_length(x = 1:3,
+    expect_error(check_equal_length_impl(x = 1:3,
                                     y = c("a", "b"),
                                     nm_x = "x",
                                     nm_y = "y"),
@@ -354,22 +354,22 @@ test_that("'check_no_overlap_colnums' returns TRUE with valid inputs - 3 element
     z <- integer()
     names(z) <- character()
     x <- list(x = c(a = 1L, b = 2L), y = c(c = 3L), z = z)
-    expect_true(check_no_overlap_colnums(x))
+    expect_true(check_no_overlap_colnums_impl(x))
 })
 
 test_that("'check_no_overlap_colnums' returns TRUE with valid inputs - 1 element", {
     x <- list(x = c(a = 1L, b = 2L))
-    expect_true(check_no_overlap_colnums(x))
+    expect_true(check_no_overlap_colnums_impl(x))
 })
 
 test_that("'check_no_overlap_colnums' returns TRUE with valid inputs - 0 elements", {
     x <- list()
-    expect_true(check_no_overlap_colnums(x))
+    expect_true(check_no_overlap_colnums_impl(x))
 })
 
 test_that("'check_no_overlap_colnums' throws correct error with overlap", {
     x <- list(x = c(a = 1L, b = 2L), y = c(b = 2L, a = 1L))
-    expect_error(check_no_overlap_colnums(x),
+    expect_error(check_no_overlap_colnums_impl(x),
                  "`x` and `y` use the same variables.")
 })
 
@@ -393,55 +393,55 @@ test_that("'check_not_rvec' raises error with rvec", {
 ## 'check_n' ------------------------------------------------------------------
 
 test_that("'check_n' returns TRUE with valid inputs", {
-    expect_true(check_n(n = 4, nm_n = "n", min = 4L, max = NULL, divisible_by = 1L))
-    expect_true(check_n(n = 4, nm_n = "n", min = NULL, max = NULL, divisible_by = NULL))
+    expect_true(check_n_impl(n = 4, nm_n = "n", min = 4L, max = NULL, divisible_by = 1L))
+    expect_true(check_n_impl(n = 4, nm_n = "n", min = NULL, max = NULL, divisible_by = NULL))
 })
 
 test_that("'check_n' throws correct error with rvec", {
   n <- rvec::rvec(list(1:3))
-  expect_error(check_n(n = n, nm_n = "n", min = 4L, max = NULL, divisible_by = 1L),
+  expect_error(check_n_impl(n = n, nm_n = "n", min = 4L, max = NULL, divisible_by = 1L),
                "`n` is an rvec.")
 })
 
 test_that("'check_n' throws correct error with non-numeric", {
-    expect_error(check_n(n = "4", nm_n = "n", min = 4L, max = NULL, divisible_by = 1L),
+    expect_error(check_n_impl(n = "4", nm_n = "n", min = 4L, max = NULL, divisible_by = 1L),
                  "`n` is non-numeric.")
 })
 
 test_that("'check_n' throws correct error with wrong length", {
-    expect_error(check_n(n = integer(), nm_n = "n", min = 4L, max = NULL, divisible_by = 1L),
+    expect_error(check_n_impl(n = integer(), nm_n = "n", min = 4L, max = NULL, divisible_by = 1L),
                  "`n` does not have length 1.")
-    expect_error(check_n(n = 10:11, nm_n = "n", min = 4L, max = NULL, divisible_by = 1L),
+    expect_error(check_n_impl(n = 10:11, nm_n = "n", min = 4L, max = NULL, divisible_by = 1L),
                  "`n` does not have length 1.")
 })
 
 test_that("'check_n' throws correct error with NA", {
-    expect_error(check_n(n = NA_real_, nm_n = "n", min = 4L, max = NULL, divisible_by = 1L),
+    expect_error(check_n_impl(n = NA_real_, nm_n = "n", min = 4L, max = NULL, divisible_by = 1L),
                  "`n` is NA.")
 })
 
 test_that("'check_n' throws correct error with Inf", {
-    expect_error(check_n(n = Inf, nm_n = "n", min = 4L, max = NULL, divisible_by = 1L),
+    expect_error(check_n_impl(n = Inf, nm_n = "n", min = 4L, max = NULL, divisible_by = 1L),
                  "`n` is Inf.")
 })
 
 test_that("'check_n' throws correct error with non-integer", {
-    expect_error(check_n(n = 6.4, nm_n = "n", min = 4L, max = NULL, divisible_by = 1L),
+    expect_error(check_n_impl(n = 6.4, nm_n = "n", min = 4L, max = NULL, divisible_by = 1L),
                  "`n` is not an integer.")
 })
 
 test_that("'check_n' throws correct error when less than min", {
-    expect_error(check_n(n = 3, nm_n = "n", min = 4L, max = NULL, divisible_by = 1L),
+    expect_error(check_n_impl(n = 3, nm_n = "n", min = 4L, max = NULL, divisible_by = 1L),
                  "`n` is less than 4.")
 })
 
 test_that("'check_n' throws correct error when greater than max", {
-    expect_error(check_n(n = 60, nm_n = "n", min = 4, max = 10, divisible_by = 1L),
+    expect_error(check_n_impl(n = 60, nm_n = "n", min = 4, max = 10, divisible_by = 1L),
                  "`n` is greater than 10.")
 })
 
 test_that("'check_n' throws correct error when not divisible by 'divisible_by'", {
-    err <- tryCatch(check_n(n = 61,
+    err <- tryCatch(check_n_impl(n = 61,
                             nm_n = "count",
                             min = 4,
                             max = Inf,

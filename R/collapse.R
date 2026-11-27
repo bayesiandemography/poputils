@@ -246,13 +246,13 @@ collapse_dims <- function(data,
                                 wt_quo = rlang::enquo(wt),
                                 wt_shared_quo = rlang::enquo(wt_shared))
   by_colnums <- tidyselect::eval_select(rlang::enquo(by), data = data)
-  groups_colnums <- groups_colnums(data)
+  groups_colnums <- groups_colnums_impl(data)
   has_by <- length(by_colnums) > 0L
   has_groups <- length(groups_colnums) > 0L
   if (has_by && has_groups)
     cli::cli_abort("Can't supply {.arg by} when {.arg data} is a grouped data frame.")
   if (has_groups) {
-    check_no_overlap_colnums(list(groups = groups_colnums,
+    check_no_overlap_colnums_impl(list(groups = groups_colnums,
                                   measures = measures$all))
     keys_colnums <- groups_colnums
   }
@@ -311,10 +311,10 @@ collapse_levels <- function(data,
   dim_colnums <- tidyselect::eval_select(rlang::enquo(dim), data = data)
   if (length(dim_colnums) == 0L)
     cli::cli_abort("No value supplied for {.arg dim}.")
-  check_no_overlap_colnums(list(dim = dim_colnums,
+  check_no_overlap_colnums_impl(list(dim = dim_colnums,
                                 measures = measures$all))
-  groups_colnums <- groups_colnums(data)
-  check_no_overlap_colnums(list(dim = dim_colnums,
+  groups_colnums <- groups_colnums_impl(data)
+  check_no_overlap_colnums_impl(list(dim = dim_colnums,
                                 groups = groups_colnums))
   if (missing(map))
     cli::cli_abort("No value supplied for {.arg map}.")
@@ -425,14 +425,14 @@ collapse_measures <- function(data,
               ratio = tidyselect::eval_select(ratio_quo, data = data),
               wt = tidyselect::eval_select(wt_quo, data = data))
   check_at_most_one_colnum(ans["wt"])
-  check_no_overlap_colnums(ans)
+  check_no_overlap_colnums_impl(ans)
   wt_shared <- tidyselect::eval_select(wt_shared_quo, data = data)
   all <- sort(unlist(unname(ans)))
   if (length(all) == 0L)
     cli::cli_abort(paste("No measures supplied. Need at least one of",
                          "{.arg count}, {.arg rate}, {.arg prob},",
                          "{.arg mean}, {.arg ratio}, or {.arg wt}."))
-  check_no_overlap_colnums(c(ans, list(wt_shared = wt_shared)))
+  check_no_overlap_colnums_impl(c(ans, list(wt_shared = wt_shared)))
   has_wt <- length(ans$wt) > 0L
   for (nm in c("rate", "prob", "mean", "ratio")) {
     if (length(ans[[nm]]) > 0L && !has_wt)

@@ -1,0 +1,18 @@
+## Exports deprecated in poputils 0.8.0 (R/deprecated.R)
+
+test_that("deprecated programming exports warn, and still work", {
+  lifecycle::expect_deprecated(ans <- check_n(10, nm_n = "n", min = 1, max = NULL, divisible_by = NULL))
+  expect_true(ans)
+  lifecycle::expect_deprecated(ans <- check_equal_length(1:2, 3:4, nm_x = "x", nm_y = "y"))
+  expect_true(ans)
+  lifecycle::expect_deprecated(ans <- check_no_overlap_colnums(list(arg1 = c(a = 1L), arg2 = c(b = 2L))))
+  expect_true(ans)
+  df <- data.frame(g = 1:2, x = 3:4)
+  lifecycle::expect_deprecated(ans <- groups_colnums(df))
+  expect_identical(ans, groups_colnums_impl(df))
+  m <- matrix(1:4, nrow = 2)
+  lifecycle::expect_deprecated(ans <- matrix_to_list_of_cols(m))
+  expect_identical(ans, matrix_to_list_of_cols_impl(m))
+  lifecycle::expect_deprecated(ans <- matrix_to_list_of_rows(m))
+  expect_identical(ans, matrix_to_list_of_rows_impl(m))
+})

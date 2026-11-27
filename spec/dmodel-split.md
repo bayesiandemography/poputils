@@ -1,6 +1,6 @@
 # Splitting model-fitting machinery into its own package, dmodel (2026-11-27)
 
-Status: agreed (answers at the end). Nothing moved.
+Status: agreed (answers at the end). Done 2026-11-27: steps 2 (dmodel holds the group, as a fresh copy), 3 (popcounts uses dmodel) and 4 (poputils 0.7.0.9010 without the group; popcounts and dac require it).
 
 ## 1. Why
 
@@ -73,4 +73,4 @@ Each step leaves every package working, since poputils keeps the group until pop
 
 ## Related: programming exports (2026-11-27)
 
-The six programming exports already on CRAN (`check_n()`, `check_equal_length()`, `check_no_overlap_colnums()`, `groups_colnums()`, `matrix_to_list_of_cols()`, `matrix_to_list_of_rows()`) are deprecated in poputils 0.8.0 and removed in the release after (user, 2026-11-27; dac spec/messages.md, Q4). Packages carry their own copies, as standalone files from bdtools. poputils then exports only demographic tools.
+The six programming exports already on CRAN (`check_n()`, `check_equal_length()`, `check_no_overlap_colnums()`, `groups_colnums()`, `matrix_to_list_of_cols()`, `matrix_to_list_of_rows()`) are deprecated in poputils 0.8.0 and removed in the release after (user, 2026-11-27; dac spec/messages.md, Q4). Packages carry their own copies, as standalone files from bdtools. poputils then exports only demographic tools. Done in dev 2026-11-27: the exports are wrappers that call `lifecycle::deprecate_warn()` (R/deprecated.R), and poputils itself uses internal versions, `<name>_impl()`. popcounts replaced its use of `check_n()`; bage changes at its next release.

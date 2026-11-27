@@ -195,7 +195,7 @@ delete_decrements <- function(data,
   decrement_colnums <- tidyselect::eval_select(rlang::enquo(decrement), data = data)
   age_colnum <- tidyselect::eval_select(rlang::enquo(age), data = data)
   by_colnums <- tidyselect::eval_select(rlang::enquo(by), data = data)
-  groups_colnums <- groups_colnums(data)
+  groups_colnums <- groups_colnums_impl(data)
   if (length(age_colnum) == 0L)
     cli::cli_abort("No value supplied for {.arg age}.")
   check_at_most_one_colnum(list(age = age_colnum))
@@ -219,7 +219,7 @@ delete_decrements <- function(data,
                                         lifetab = lt_colnums,
                                         by = by_colnums,
                                         groups = groups_colnums))
-  check_no_overlap_colnums(list(age = age_colnum,
+  check_no_overlap_colnums_impl(list(age = age_colnum,
                                 lifetab = lt_colnums,
                                 pop = pop_colnums))
   for (i in decrement_colnums) {

@@ -201,7 +201,7 @@ check_stable_inputs <- function(Lx, age_mid, r) {
                   check_positive = FALSE,
                   check_nonneg = TRUE,
                   check_whole = FALSE)
-    check_equal_length(x = Lx[[nm]],
+    check_equal_length_impl(x = Lx[[nm]],
                        y = age_mid,
                        nm_x = nm,
                        nm_y = "age_mid")

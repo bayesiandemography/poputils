@@ -108,7 +108,7 @@ tfr <- function(data,
   age_colnum <- tidyselect::eval_select(age_quo, data = data)
   sex_colnum <- tidyselect::eval_select(sex_quo, data = data)
   by_colnums <- tidyselect::eval_select(by_quo, data = data)
-  groups_colnums <- groups_colnums(data)
+  groups_colnums <- groups_colnums_impl(data)
   check_tfr_colnums(asfr_colnum = asfr_colnum,
                     age_colnum = age_colnum,
                     sex_colnum = sex_colnum,

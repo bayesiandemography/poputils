@@ -450,7 +450,7 @@ q0_to_m0 <- function(q0,
     sex <- rep(NA_character_, times = n)
   }
   else {
-    check_equal_length(x = q0, y = sex, nm_x = "q0", nm_y = "sex")
+    check_equal_length_impl(x = q0, y = sex, nm_x = "q0", nm_y = "sex")
     sex <- reformat_sex(sex, factor = FALSE)
   }
   if (is.null(a0))
@@ -540,7 +540,7 @@ life_inner <- function(data,
   sex_colnum <- tidyselect::eval_select(sex_quo, data = data)
   ax_colnum <- tidyselect::eval_select(ax_quo, data = data)
   by_colnums <- tidyselect::eval_select(by_quo, data = data)
-  groups_colnums <- groups_colnums(data)
+  groups_colnums <- groups_colnums_impl(data)
   check_life_colnums(mx_colnum = mx_colnum,
                      qx_colnum = qx_colnum,
                      age_colnum = age_colnum,
@@ -581,7 +581,7 @@ life_inner <- function(data,
     data <- tibble::tibble(data)
     inputs <- vctrs::vec_split(x = data,
                                by = data[by_colnums])
-    check_n(n = n_core,
+    check_n_impl(n = n_core,
             nm_n = "n_core",
             min = 1L,
             max = NULL,

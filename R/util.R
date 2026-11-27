@@ -48,32 +48,8 @@ shift_colnums <- function(colnums, removed) {
 
 
 ## HAS_TESTS
-#' Get a named vector of column indices
-#' for the grouping variables in a
-#' grouped data frame
-#'
-#' Construct a named vector of indices
-#' equivalent to the vectors produced by
-#' tidyselect::eval_select, but for the grouping
-#' variables in an object of class
-#' "grouped_df".
-#'
-#' If `data` is not grouped, then `groups_colnums`
-#' returns a zero-length vector.
-#' 
-#' @param data A data frame.
-#'
-#' @returns A named integer vector.
-#'
-#' @examples
-#' library(dplyr)
-#' df <- data.frame(x = 1:4,
-#'                  g = c(1, 1, 2, 2))
-#' groups_colnums(df)
-#' df <- group_by(df, g)
-#' groups_colnums(df)
-#' @export
-groups_colnums <- function(data) {
+## Implementation of groups_colnums_impl(), whose export is deprecated (R/deprecated.R).
+groups_colnums_impl <- function(data) {
     if (!is.data.frame(data))
         cli::cli_abort(c("{.arg data} is not a data frame.",
                          i = "{.arg data} has class {.cls {class(data)}}."))
@@ -115,29 +91,8 @@ make_str_key <- function(row) {
     
 
 ## HAS_TESTS
-#' Turn a Matrix Into a List of Columns or Rows
-#'
-#' Given a matrix, create a list, each element of which contains
-#' a column or row from the matrix.
-#'
-#' `matrix_to_list_of_cols()` and `matrix_to_list_of_rows()` are
-#' internal functions, for use by developers, and would not
-#' normally be called directly by end users.
-#' 
-#' @param m A matrix
-#'
-#' @return
-#' - `matrix_to_list_of_cols()` A list of vectors,
-#'   each of which is a column from `m`.
-#' - `matrix_to_list_of_rows()`, A list of vectors,
-#'   each of which is a row from `m`.
-#'
-#' @examples
-#' m <- matrix(1:12, nrow = 3)
-#' matrix_to_list_of_cols(m)
-#' matrix_to_list_of_rows(m)
-#' @export
-matrix_to_list_of_cols <- function(m) {
+## Implementation of matrix_to_list_of_cols_impl(), whose export is deprecated (R/deprecated.R).
+matrix_to_list_of_cols_impl <- function(m) {
     if (!is.matrix(m))
         cli::cli_abort(c("{.arg m} is not a matrix.",
                          i = "{.arg m} has class {.cls {class(m)}}."))
@@ -153,9 +108,8 @@ matrix_to_list_of_cols <- function(m) {
     ans
 }
 
-#' @export
-#' @rdname matrix_to_list_of_cols
-matrix_to_list_of_rows <- function(m) {
+## Implementation of matrix_to_list_of_rows_impl(), whose export is deprecated (R/deprecated.R).
+matrix_to_list_of_rows_impl <- function(m) {
     if (!is.matrix(m))
         cli::cli_abort(c("{.arg m} is not a matrix.",
                          i = "{.arg m} has class {.cls {class(m)}}."))

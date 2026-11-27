@@ -311,7 +311,7 @@ decompose_inner <- function(data,
                                                    choices = c("constant", "linear")))
   if (!is.null(suffix))
     check_string(x = suffix, x_arg = "suffix")
-  check_n(n = n_core,
+  check_n_impl(n = n_core,
           nm_n = "n_core",
           min = 1L,
           max = NULL,
@@ -324,7 +324,7 @@ decompose_inner <- function(data,
   compare_along_colnum <- tidyselect::eval_select(compare_along_quo, data = data)
   age_colnum <- tidyselect::eval_select(age_quo, data = data)
   by_colnums <- tidyselect::eval_select(by_quo, data = data)
-  groups_colnums <- groups_colnums(data)
+  groups_colnums <- groups_colnums_impl(data)
   if (length(compare_along_colnum) == 0L)
     cli::cli_abort("No value supplied for {.arg compare_along}.")
   if (length(age_colnum) == 0L)
@@ -356,7 +356,7 @@ decompose_inner <- function(data,
                                           lifetab = lt_colnums,
                                           by = by_colnums,
                                           groups = groups_colnums))
-  check_no_overlap_colnums(list(compare_along = compare_along_colnum,
+  check_no_overlap_colnums_impl(list(compare_along = compare_along_colnum,
                                 age = age_colnum,
                                 lifetab = lt_colnums,
                                 by = by_colnums,

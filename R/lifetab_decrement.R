@@ -266,7 +266,7 @@ lifetab_decrement <- function(data,
   sex_colnum <- tidyselect::eval_select(rlang::enquo(sex), data = data)
   ax_colnum <- tidyselect::eval_select(rlang::enquo(ax), data = data)
   by_colnums <- tidyselect::eval_select(rlang::enquo(by), data = data)
-  groups_colnums <- groups_colnums(data)
+  groups_colnums <- groups_colnums_impl(data)
   check_life_colnums(mx_colnum = mx_colnum,
                      qx_colnum = qx_colnum,
                      age_colnum = age_colnum,
@@ -294,7 +294,7 @@ lifetab_decrement <- function(data,
                check_whole = FALSE)
   if (!is.null(suffix))
     check_string(x = suffix, x_arg = "suffix")
-  check_n(n = n_core,
+  check_n_impl(n = n_core,
           nm_n = "n_core",
           min = 1L,
           max = NULL,
@@ -402,7 +402,7 @@ check_decrement_colnums <- function(decrement_colnums, others) {
       }
     }
     else
-      check_no_overlap_colnums(pair)
+      check_no_overlap_colnums_impl(pair)
   }
   invisible(TRUE)
 }
